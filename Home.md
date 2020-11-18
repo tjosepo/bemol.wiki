@@ -32,6 +32,19 @@ app.Get("/", (ctx) => {
 The ``Context`` object provides you with everything you need to handle a http-request.
 
 ```cs
+// Request methods
+ctx.Body()                              // get body as string
+ctx.BodyAsClass<T>()                    // get body as class
+ctx.Cookie(name)                        // get request cookie
+
 // Response methods
 ctx.Result(resultString)                // set a string result that will be sent to the client
+ctx.ResultString()                      // get the string result that will be sent to the client
+ctx.ContentType(contentType)            // set the response content type
+ctx.Status(statusCode)                  // set response status
+ctx.Status()                            // get response status
+ctx.Cookie(name, value)                 // set cookie by name and value
+ctx.Cookie(cookie)                      // set cookie
+ctx.Html(html)                          // call Result(string).ContentType("text/html")
+ctx.Json(obj)                           // call result(string).contentType("json/html")
 ```
