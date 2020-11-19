@@ -46,5 +46,5 @@ ctx.Status()                            // get response status
 ctx.Cookie(name, value)                 // set cookie by name and value
 ctx.Cookie(cookie)                      // set cookie
 ctx.Html(html)                          // call Result(string).ContentType("text/html")
-ctx.Json(obj)                           // call result(string).contentType("json/html")
+ctx.Json(obj)                           // call Result(JsonSerializer.Serialize(obj)).ContentType("json/html")
 ```
