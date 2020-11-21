@@ -48,3 +48,14 @@ ctx.Cookie(cookie)                      // set cookie
 ctx.Html(html)                          // call Result(string).ContentType("text/html")
 ctx.Json(obj)                           // call Result(JsonSerializer.Serialize(obj)).ContentType("application/json")
 ```
+
+## Configuration
+
+You can pass a config object when creating a new instance of Bemol. The below snippets shows all the available config options:
+```cs
+Bemol.App((config) => {
+    contextPath = contextPath                // context path for the http server (default is "/")
+    ignoreTrailingSlashes = true/false       // default is true
+    enableCorsForAllOrigins = true/false     // enable cors for all origins
+})
+```
