@@ -34,7 +34,7 @@ app.Post("/", (ctx) => {
 Handler-paths can also include wildcard parameters, which are like unnamed path-parameters:
 
 ```cs
-app.Get("/hello/*", ctx -> {
+app.Get("/hello/*", (ctx) => {
     // capture all request to sub-paths of /hello/
 });
 ```
