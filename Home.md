@@ -51,7 +51,7 @@ ctx.Json(obj)                           // call Result(JsonSerializer.Serialize(
 
 ## Configuration
 
-You can pass a config object when creating a new instance of Bemol. The below snippets shows all the available config options:
+You can pass a config object when creating a new instance of Bemol.App. The below snippets shows all the available config options:
 ```cs
 Bemol.App((config) => {
     contextPath = contextPath                // context path for the http server (default is "/")
