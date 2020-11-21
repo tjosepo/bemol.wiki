@@ -22,9 +22,21 @@ Endpoint-handlers are matched in the order they are defined.
 ```cs
 app.Get("/", (ctx) => {
     // some code
-    ctx.Result(string));
+    ctx.Json(object));
 });
 
+app.Post("/", (ctx) => {
+    // some code
+    ctx.Status(201));
+});
+```
+
+Handler-paths can also include wildcard parameters, which are like unnamed path-parameters:
+
+```cs
+app.Get("/hello/*", ctx -> {
+    // capture all request to sub-paths of /hello/
+});
 ```
 
 ### Context (ctx)
