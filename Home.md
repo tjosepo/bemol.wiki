@@ -91,14 +91,25 @@ The ``Context`` object provides you with everything you need to handle a http-re
 ```cs
 // Request methods
 ctx.Body()                              // get body as string
+ctx.BodyAsBytes()                       // get body as bytes
 ctx.BodyAsClass<T>()                    // get body as class
+ctx.FormParam(key)                      // get form parameter
+ctx.FormParam(key, default)             // get form parameter (or default value)
+ctx.PathParam(key)                      // get path parameter
+ctx.ContentLength()                     // get request content length
+ctx.ContentType()                       // get request content type
 ctx.Cookie(name)                        // get request cookie
+ctx.Header(header)                      // get request header
+ctx.HeaderMap()                         // get request header map
 ctx.Method()                            // get request method
 ctx.Path()                              // get request path
 
 // Response methods
 ctx.Result(resultString)                // set a string result that will be sent to the client
-ctx.Result()                            // get the string result that will be sent to the client
+ctx.ResultString()                      // get the string result that will be sent to the client
+ctx.Result(byteArray)                   // set a byte[] result that will be sent to the client
+ctx.ResultBytes()                       // get the byte[] result that will be sent to the client
+ctx.resultStream()                      // get the stream that will be sent to the client
 ctx.ContentType(contentType)            // set the response content type
 ctx.Header(name, value)                 // set a response header
 ctx.Status(statusCode)                  // set response status
