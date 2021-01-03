@@ -10,7 +10,7 @@ By default, DotLiquid will search for templates in the ``/resources`` folder and
 
 ```cs 
 App(config => {
-    config.ResourcesFolder = resourcesPath          // resources path for DotLiquid (default is "/resources")
+    config.ResourcesFolder = resourcesFolder          // resources path for DotLiquid (default is "/resources")
     config.PartialsFolder = partialsFolder          // partials folder for DotLiquid (default is "/partials")
 })
 ```
@@ -19,9 +19,9 @@ To include these files in your build, you need to specify it in your project's `
 
 ```xml
 <ItemGroup> 
-  <Content Include="resources\**"> 
+  <None Include="resources\**"> 
     <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory> 
-  </Content> 
+  </None> 
 </ItemGroup>
 ```
 
