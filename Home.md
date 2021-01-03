@@ -7,7 +7,7 @@ Add the dependency:
 ```xml
 # project.csproj
 <ItemGroup>
-  <PackageReference Include="Bemol" Version="0.1.1" />
+  <PackageReference Include="Bemol" Version="0.1.3" />
 </ItemGroup>
 ```
 
@@ -54,7 +54,7 @@ app.Post("/", ctx => {
 });
 ```
 
-Handler paths can include path-parameters. These are available via `ctx.pathParam("key")`:
+Handler paths can include path-parameters. These are available via `ctx.PathParam("key")`:
 
 ```cs
 app.Get("/hello/:name", ctx => {
@@ -109,7 +109,7 @@ ctx.Result(resultString)                // set a string result that will be sent
 ctx.ResultString()                      // get the string result that will be sent to the client
 ctx.Result(byteArray)                   // set a byte[] result that will be sent to the client
 ctx.ResultBytes()                       // get the byte[] result that will be sent to the client
-ctx.resultStream()                      // get the stream that will be sent to the client
+ctx.ResultStream()                      // get the stream that will be sent to the client
 ctx.ContentType(contentType)            // set the response content type
 ctx.Header(name, value)                 // set a response header
 ctx.Status(statusCode)                  // set response status
@@ -118,6 +118,7 @@ ctx.Cookie(name, value)                 // set cookie by name and value
 ctx.Cookie(cookie)                      // set cookie
 ctx.Html(html)                          // call Result(string).ContentType("text/html")
 ctx.Json(obj)                           // call Result(JsonSerializer.Serialize(obj)).ContentType("application/json")
+ctx.Render(filePath, model)             // call Html(BemolRenderer.Render(filePath, model))
 ```
 
 ## Error Mapping
@@ -136,9 +137,41 @@ You can pass a config object when creating a new instance of `App`. The below sn
 
 ```cs
 App(config => {
+    config.PublicFolder = publicFolder              // public folder used to serve static files (default is "/public")
     config.ContextPath = contextPath                // context path for the http server (default is "/")
     condig.DefaultContentType = contentType         // content type to use if no content type is set (default is "text/plain")
     config.IgnoreTrailingSlashes = true/false       // default is true
     condig.EnableCorsForAllOrigins = true/false     // enable cors for all origins
+
+    // DotLiquid
+    config.ResourcesFolder = resourcesFolder        // resources folder for DotLiquid (default is "/resources")
+    config.PartialsFolder = partialsFolder          // partials folder for DotLiquid (default is "/partials")
 })
 ```
+
+### Static Files
+
+To include static files in your build:
+
+```xml
+# project.csproj
+<ItemGroup> 
+  <None Include="public\**"> 
+    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory> 
+  </None> 
+</ItemGroup>
+````
+
+Static resource handling is done after endpoint matching, meaning your self-defined endpoints have higher priority. The process looks like this:
+
+```
+before handlers
+endpoint handler
+if no endpoint handler found
+    static file handler
+    if no static file found
+        response is 404
+after handlers
+```
+
+If you do ``config.PublicFolder = "/public"``. Your ``index.html`` file at ``/public/index.html`` will be available at ``http://{host}:{port}/index.html`` and ``http://{host}:{port}/``.
