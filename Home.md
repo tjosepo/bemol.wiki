@@ -95,14 +95,18 @@ ctx.BodyAsBytes()                       // get body as bytes
 ctx.BodyAsClass<T>()                    // get body as class
 ctx.FormParam(key)                      // get form parameter
 ctx.FormParam(key, default)             // get form parameter (or default value)
+ctx.FormParam()                         // get form parameter collection
 ctx.PathParam(key)                      // get path parameter
 ctx.ContentLength()                     // get request content length
 ctx.ContentType()                       // get request content type
 ctx.Cookie(name)                        // get request cookie
 ctx.Header(header)                      // get request header
-ctx.HeaderMap()                         // get request header map
+ctx.Header()                            // get request header collection
+ctx.Ip()                                // get request ip address
 ctx.Method()                            // get request method
 ctx.Path()                              // get request path
+ctx.QueryString()                       // get query string
+ctx.UserAgent()                         // get user agent
 
 // Response methods
 ctx.Result(resultString)                // set a string result that will be sent to the client
@@ -116,6 +120,7 @@ ctx.Status(statusCode)                  // set response status
 ctx.Status()                            // get response status
 ctx.Cookie(name, value)                 // set cookie by name and value
 ctx.Cookie(cookie)                      // set cookie
+ctx.RemoveCookie(name)                  // remove cookie
 ctx.Html(html)                          // call Result(string).ContentType("text/html")
 ctx.Json(obj)                           // call Result(JsonSerializer.Serialize(obj)).ContentType("application/json")
 ctx.Render(filePath, model)             // call Html(BemolRenderer.Render(filePath, model))
@@ -156,7 +161,8 @@ To include static files in your build:
 ```xml
 # project.csproj
 <ItemGroup> 
-  <None Include="public\**"> 
+  <Watch Include="public/**" />
+  <None Include="public/**"> 
     <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory> 
   </None> 
 </ItemGroup>
