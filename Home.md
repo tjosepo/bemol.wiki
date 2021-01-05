@@ -4,23 +4,37 @@
 
 Add the dependency:
 
+#### .NET CLI
+
+```
+dotnet add package Bemol --version 0.1.3
+```
+
+#### .csproj
+
 ```xml
-# project.csproj
 <ItemGroup>
-  <PackageReference Include="Bemol" Version="0.1.3" />
+    <PackageReference Include="Bemol" Version="0.1.3" />
 </ItemGroup>
 ```
 
 Start coding:
+
 ```cs
 using Bemol;
 
-public class HelloWorld {
-    public static void Main() {
+class HelloWorld {
+    static void Main() {
         App app = new App().Start(7000);
-        app.Get("/", ctx => ctx.Result("Hello World!"));
+        app.Get("/", (ctx) => ctx.Result("Hello World!"));
     }
 }
+```
+
+You can run the development server with:
+
+```
+dotnet watch run
 ```
 
 ## Handlers
@@ -93,6 +107,7 @@ The ``Context`` object provides you with everything you need to handle a http-re
 ctx.Body()                              // get body as string
 ctx.BodyAsBytes()                       // get body as bytes
 ctx.BodyAsClass<T>()                    // get body as class
+ctx.UploadedFile(name)                  // get uploaded file by name
 ctx.FormParam(key)                      // get form parameter
 ctx.FormParam(key, default)             // get form parameter (or default value)
 ctx.FormParam()                         // get form parameter collection
@@ -158,8 +173,9 @@ App(config => {
 
 To include static files in your build:
 
+#### .csproj
+
 ```xml
-# project.csproj
 <ItemGroup> 
   <Watch Include="public/**" />
   <None Include="public/**"> 
